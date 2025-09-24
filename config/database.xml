@@ -1,0 +1,14 @@
+<config>
+  <database>
+    <host>127.0.0.1</host>
+    <port>3306</port>
+    <user>root</user>
+
+    <password alg="aes-256-gcm" iv="zuzixhu0LZTgXzUN" tag="w3ouxeueloVtDpXEukvreg==">
+      0h6h11aHllMgTyLtIuc=
+    </password>
+
+    <name>tickets</name>
+    <charset>utf8mb4</charset>
+  </database>
+</config>

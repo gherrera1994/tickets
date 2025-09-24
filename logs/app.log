@@ -1,0 +1,11 @@
+[DB ERROR] Extensión libsodium no está cargada; requerida para sodium_secretbox.
+[DB ERROR] No se pudo desencriptar password con sodium_secretbox.
+[DB ERROR] No se pudo desencriptar password con sodium_secretbox.
+[DB ERROR] No se pudo desencriptar password con sodium_secretbox.
+[DB ERROR] No se pudo desencriptar password con sodium_secretbox.
+[DB ERROR] Conexión fallida (1045): Access denied for user 'root'@'localhost' (using password: NO)
+[DB ERROR] Conexión fallida (1045): Access denied for user 'root'@'localhost' (using password: NO)
+[DB ERROR] Conexión fallida (1045): Access denied for user 'root'@'localhost' (using password: NO)
+[DB ERROR] Conexión fallida (1045): Access denied for user 'root'@'localhost' (using password: NO)
+[DB ERROR] Conexión fallida (1045): Access denied for user 'root'@'localhost' (using password: NO)
+[DB ERROR] Conexión fallida (1045): Access denied for user 'root'@'localhost' (using password: NO)
