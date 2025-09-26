@@ -1,8 +1,10 @@
 <?php
+
 declare(strict_types=1);
 
 if (!function_exists('esc')) {
-    function esc($v): string {
+    function esc($v): string
+    {
         return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
     }
 }
@@ -31,7 +33,9 @@ if (isset($_GET['get_documents'])) {
     $stmt->bind_param("i", $ticket_id);
     $stmt->execute();
     $res = $stmt->get_result();
-    while ($r = $res->fetch_assoc()) { $docs[] = $r; }
+    while ($r = $res->fetch_assoc()) {
+        $docs[] = $r;
+    }
     $stmt->close();
     echo json_encode($docs);
     exit;
@@ -281,7 +285,7 @@ while ($row = $res->fetch_assoc()) $tickets[] = $row;
 $stmt->close();
 
 // Conteo por estado
-$status_counts = ['abierto'=>0,'en progreso'=>0,'cerrado'=>0,'total'=>count($tickets)];
+$status_counts = ['abierto' => 0, 'en progreso' => 0, 'cerrado' => 0, 'total' => count($tickets)];
 foreach ($tickets as $t) {
     if (isset($status_counts[$t['status']])) $status_counts[$t['status']]++;
 }
@@ -295,7 +299,9 @@ $res_docs = $conn->query("
     JOIN users  u ON t.user_id   = u.id
     ORDER BY d.created_at DESC
 ");
-if ($res_docs) { while ($row = $res_docs->fetch_assoc()) $documents[] = $row; }
+if ($res_docs) {
+    while ($row = $res_docs->fetch_assoc()) $documents[] = $row;
+}
 
 // Log (últimos 20)
 $event_logs = [];
@@ -306,7 +312,9 @@ $res_logs = $conn->query("
     ORDER BY el.timestamp DESC
     LIMIT 20
 ");
-if ($res_logs) { while ($row = $res_logs->fetch_assoc()) $event_logs[] = $row; }
+if ($res_logs) {
+    while ($row = $res_logs->fetch_assoc()) $event_logs[] = $row;
+}
 
 // Usuarios asignables (tecnico/admin)
 $assignable_users = [];
@@ -336,25 +344,25 @@ $kpi = [
     'today' => [
         'total'   => kpiTicketsCreatedCount($todayStart, $todayEnd, null),
         'abierto' => kpiTicketsCreatedCount($todayStart, $todayEnd, 'abierto'),
-        'progreso'=> kpiTicketsCreatedCount($todayStart, $todayEnd, 'en progreso'),
+        'progreso' => kpiTicketsCreatedCount($todayStart, $todayEnd, 'en progreso'),
         'cerrado' => kpiTicketsCreatedCount($todayStart, $todayEnd, 'cerrado'),
     ],
     'week' => [
         'total'   => kpiTicketsCreatedCount($weekStart, $weekEnd, null),
         'abierto' => kpiTicketsCreatedCount($weekStart, $weekEnd, 'abierto'),
-        'progreso'=> kpiTicketsCreatedCount($weekStart, $weekEnd, 'en progreso'),
+        'progreso' => kpiTicketsCreatedCount($weekStart, $weekEnd, 'en progreso'),
         'cerrado' => kpiTicketsCreatedCount($weekStart, $weekEnd, 'cerrado'),
     ],
     'month' => [
         'total'   => kpiTicketsCreatedCount($monthStart, $monthEnd, null),
         'abierto' => kpiTicketsCreatedCount($monthStart, $monthEnd, 'abierto'),
-        'progreso'=> kpiTicketsCreatedCount($monthStart, $monthEnd, 'en progreso'),
+        'progreso' => kpiTicketsCreatedCount($monthStart, $monthEnd, 'en progreso'),
         'cerrado' => kpiTicketsCreatedCount($monthStart, $monthEnd, 'cerrado'),
     ],
     'year' => [
         'total'   => kpiTicketsCreatedCount($yearStart, $yearEnd, null),
         'abierto' => kpiTicketsCreatedCount($yearStart, $yearEnd, 'abierto'),
-        'progreso'=> kpiTicketsCreatedCount($yearStart, $yearEnd, 'en progreso'),
+        'progreso' => kpiTicketsCreatedCount($yearStart, $yearEnd, 'en progreso'),
         'cerrado' => kpiTicketsCreatedCount($yearStart, $yearEnd, 'cerrado'),
     ],
 ];
@@ -384,12 +392,12 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
 
     <!-- Tabs -->
     <div class="flex border-b border-gray-200 mb-6">
-        <a href="?tab=tickets"   class="py-2 px-4 text-sm font-medium <?= $current_tab==='tickets'   ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Gestión de Tickets</a>
-        <a href="?tab=users"     class="py-2 px-4 text-sm font-medium <?= $current_tab==='users'     ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Gestión de Usuarios</a>
-        <a href="?tab=documents" class="py-2 px-4 text-sm font-medium <?= $current_tab==='documents' ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Gestión de Documentos</a>
-        <a href="?tab=log"       class="py-2 px-4 text-sm font-medium <?= $current_tab==='log'       ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Registro de Eventos</a>
-        <a href="?tab=stats"     class="py-2 px-4 text-sm font-medium <?= $current_tab==='stats'     ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Estadísticas</a>
-        <a href="?tab=reports"   class="py-2 px-4 text-sm font-medium <?= $current_tab==='reports'   ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Reportes</a>
+        <a href="?tab=tickets" class="py-2 px-4 text-sm font-medium <?= $current_tab === 'tickets'   ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Gestión de Tickets</a>
+        <a href="?tab=users" class="py-2 px-4 text-sm font-medium <?= $current_tab === 'users'     ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Gestión de Usuarios</a>
+        <a href="?tab=documents" class="py-2 px-4 text-sm font-medium <?= $current_tab === 'documents' ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Gestión de Documentos</a>
+        <a href="?tab=log" class="py-2 px-4 text-sm font-medium <?= $current_tab === 'log'       ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Registro de Eventos</a>
+        <a href="?tab=stats" class="py-2 px-4 text-sm font-medium <?= $current_tab === 'stats'     ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Estadísticas</a>
+        <a href="?tab=reports" class="py-2 px-4 text-sm font-medium <?= $current_tab === 'reports'   ? 'border-b-2 border-indigo-500 text-indigo-600' : 'text-gray-500 hover:text-gray-700' ?>">Reportes</a>
     </div>
 
     <?php if ($current_tab === 'tickets'): ?>
@@ -436,31 +444,31 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
                     </thead>
                     <tbody>
                         <?php foreach ($tickets as $ticket): ?>
-                        <tr class="border-b hover:bg-gray-50">
-                            <td class="py-3 px-4"><?= esc($ticket['subject']) ?></td>
-                            <td class="py-3 px-4"><?= esc($ticket['user_name']) ?></td>
-                            <td class="py-3 px-4 capitalize">
-                                <span class="px-2 py-1 text-xs font-semibold rounded-full
-                                    <?= $ticket['status']==='abierto' ? 'bg-yellow-200 text-yellow-800' : '' ?>
-                                    <?= $ticket['status']==='en progreso' ? 'bg-indigo-200 text-indigo-800' : '' ?>
-                                    <?= $ticket['status']==='cerrado' ? 'bg-green-200 text-green-800' : '' ?>">
-                                    <?= esc($ticket['status']) ?>
-                                </span>
-                            </td>
-                            <td class="py-3 px-4 capitalize">
-                                <span class="px-2 py-1 text-xs font-semibold rounded-full
-                                    <?= $ticket['priority']==='baja' ? 'bg-green-200 text-green-800' : '' ?>
-                                    <?= $ticket['priority']==='media' ? 'bg-yellow-200 text-yellow-800' : '' ?>
-                                    <?= $ticket['priority']==='alta' ? 'bg-red-200 text-red-800' : '' ?>">
-                                    <?= esc($ticket['priority']) ?>
-                                </span>
-                            </td>
-                            <td class="py-3 px-4"><?= esc($ticket['assigned_name'] ?? 'Sin asignar') ?></td>
-                            <td class="py-3 px-4 flex items-center space-x-2">
-                                <button onclick="showTicketModal(<?= esc(json_encode($ticket)) ?>)" class="bg-indigo-500 text-white p-2 rounded-full hover:bg-indigo-600" title="Editar">✎</button>
-                                <a href="?tab=tickets&delete_ticket_id=<?= (int)$ticket['id'] ?>" class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600" onclick="return confirm('¿Eliminar este ticket?');" title="Eliminar">🗑️</a>
-                            </td>
-                        </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-4"><?= esc($ticket['subject']) ?></td>
+                                <td class="py-3 px-4"><?= esc($ticket['user_name']) ?></td>
+                                <td class="py-3 px-4 capitalize">
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full
+                                    <?= $ticket['status'] === 'abierto' ? 'bg-yellow-200 text-yellow-800' : '' ?>
+                                    <?= $ticket['status'] === 'en progreso' ? 'bg-indigo-200 text-indigo-800' : '' ?>
+                                    <?= $ticket['status'] === 'cerrado' ? 'bg-green-200 text-green-800' : '' ?>">
+                                        <?= esc($ticket['status']) ?>
+                                    </span>
+                                </td>
+                                <td class="py-3 px-4 capitalize">
+                                    <span class="px-2 py-1 text-xs font-semibold rounded-full
+                                    <?= $ticket['priority'] === 'baja' ? 'bg-green-200 text-green-800' : '' ?>
+                                    <?= $ticket['priority'] === 'media' ? 'bg-yellow-200 text-yellow-800' : '' ?>
+                                    <?= $ticket['priority'] === 'alta' ? 'bg-red-200 text-red-800' : '' ?>">
+                                        <?= esc($ticket['priority']) ?>
+                                    </span>
+                                </td>
+                                <td class="py-3 px-4"><?= esc($ticket['assigned_name'] ?? 'Sin asignar') ?></td>
+                                <td class="py-3 px-4 flex items-center space-x-2">
+                                    <button onclick="showTicketModal(<?= esc(json_encode($ticket)) ?>)" class="bg-indigo-500 text-white p-2 rounded-full hover:bg-indigo-600" title="Editar">✎</button>
+                                    <a href="?tab=tickets&delete_ticket_id=<?= (int)$ticket['id'] ?>" class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600" onclick="return confirm('¿Eliminar este ticket?');" title="Eliminar">🗑️</a>
+                                </td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -585,31 +593,31 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
                     </thead>
                     <tbody>
                         <?php foreach ($users as $u): ?>
-                        <tr class="border-b hover:bg-gray-50">
-                            <td class="py-3 px-4"><?= (int)$u['id'] ?></td>
-                            <td class="py-3 px-4"><?= esc($u['username']) ?></td>
-                            <td class="py-3 px-4">
-                                <form action="?tab=users" method="POST" class="flex items-center space-x-2">
-                                    <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
-                                    <input type="hidden" name="username" value="<?= esc($u['username']) ?>">
-                                    <select name="role" class="px-2 py-1 border rounded text-sm">
-                                        <option value="usuario" <?= in_array('usuario', $u['roles']) ? 'selected' : '' ?>>Usuario</option>
-                                        <option value="tecnico" <?= in_array('tecnico', $u['roles']) ? 'selected' : '' ?>>Técnico</option>
-                                        <option value="admin"   <?= in_array('admin',   $u['roles']) ? 'selected' : '' ?>>Administrador</option>
-                                    </select>
-                                    <label class="flex items-center space-x-1 text-sm text-gray-600">
-                                        <input type="checkbox" name="deleted_at" <?= $u['deleted_at'] ? 'checked' : '' ?>>
-                                        <span>Eliminado</span>
-                                    </label>
-                                    <button type="submit" name="update_user" class="bg-indigo-500 text-white p-2 rounded-full hover:bg-indigo-600" title="Guardar">💾</button>
-                                    <?php if ((int)$u['id'] !== (int)$_SESSION['user_id']): ?>
-                                        <button type="submit" name="delete_user" class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600" onclick="return confirm('¿Eliminar (soft) este usuario?');" title="Eliminar">🗑️</button>
-                                    <?php endif; ?>
-                                </form>
-                            </td>
-                            <td class="py-3 px-4"><?= $u['deleted_at'] ? esc($u['deleted_at']) : '-' ?></td>
-                            <td class="py-3 px-4"></td>
-                        </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-4"><?= (int)$u['id'] ?></td>
+                                <td class="py-3 px-4"><?= esc($u['username']) ?></td>
+                                <td class="py-3 px-4">
+                                    <form action="?tab=users" method="POST" class="flex items-center space-x-2">
+                                        <input type="hidden" name="user_id" value="<?= (int)$u['id'] ?>">
+                                        <input type="hidden" name="username" value="<?= esc($u['username']) ?>">
+                                        <select name="role" class="px-2 py-1 border rounded text-sm">
+                                            <option value="usuario" <?= in_array('usuario', $u['roles']) ? 'selected' : '' ?>>Usuario</option>
+                                            <option value="tecnico" <?= in_array('tecnico', $u['roles']) ? 'selected' : '' ?>>Técnico</option>
+                                            <option value="admin" <?= in_array('admin',   $u['roles']) ? 'selected' : '' ?>>Administrador</option>
+                                        </select>
+                                        <label class="flex items-center space-x-1 text-sm text-gray-600">
+                                            <input type="checkbox" name="deleted_at" <?= $u['deleted_at'] ? 'checked' : '' ?>>
+                                            <span>Eliminado</span>
+                                        </label>
+                                        <button type="submit" name="update_user" class="bg-indigo-500 text-white p-2 rounded-full hover:bg-indigo-600" title="Guardar">💾</button>
+                                        <?php if ((int)$u['id'] !== (int)$_SESSION['user_id']): ?>
+                                            <button type="submit" name="delete_user" class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600" onclick="return confirm('¿Eliminar (soft) este usuario?');" title="Eliminar">🗑️</button>
+                                        <?php endif; ?>
+                                    </form>
+                                </td>
+                                <td class="py-3 px-4"><?= $u['deleted_at'] ? esc($u['deleted_at']) : '-' ?></td>
+                                <td class="py-3 px-4"></td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -664,16 +672,16 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
                     </thead>
                     <tbody>
                         <?php foreach ($documents as $doc): ?>
-                        <tr class="border-b hover:bg-gray-50">
-                            <td class="py-3 px-4"><?= (int)$doc['id'] ?></td>
-                            <td class="py-3 px-4"><a href="../<?= esc($doc['file_path']) ?>" target="_blank" class="text-indigo-600 hover:underline"><?= esc($doc['file_name']) ?></a></td>
-                            <td class="py-3 px-4"><?= esc($doc['subject']) ?></td>
-                            <td class="py-3 px-4"><?= esc($doc['username']) ?></td>
-                            <td class="py-3 px-4 text-sm text-gray-500"><?= esc($doc['created_at']) ?></td>
-                            <td class="py-3 px-4">
-                                <a href="?tab=documents&delete_document_id=<?= (int)$doc['id'] ?>" class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600" onclick="return confirm('¿Eliminar este documento?');">🗑️</a>
-                            </td>
-                        </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-4"><?= (int)$doc['id'] ?></td>
+                                <td class="py-3 px-4"><a href="../<?= esc($doc['file_path']) ?>" target="_blank" class="text-indigo-600 hover:underline"><?= esc($doc['file_name']) ?></a></td>
+                                <td class="py-3 px-4"><?= esc($doc['subject']) ?></td>
+                                <td class="py-3 px-4"><?= esc($doc['username']) ?></td>
+                                <td class="py-3 px-4 text-sm text-gray-500"><?= esc($doc['created_at']) ?></td>
+                                <td class="py-3 px-4">
+                                    <a href="?tab=documents&delete_document_id=<?= (int)$doc['id'] ?>" class="bg-red-500 text-white p-2 rounded-full hover:bg-red-600" onclick="return confirm('¿Eliminar este documento?');">🗑️</a>
+                                </td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -698,13 +706,13 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
                     </thead>
                     <tbody>
                         <?php foreach ($event_logs as $log): ?>
-                        <tr class="border-b hover:bg-gray-50">
-                            <td class="py-3 px-4"><?= (int)$log['id'] ?></td>
-                            <td class="py-3 px-4"><?= esc($log['username']) ?></td>
-                            <td class="py-3 px-4"><?= esc($log['event_type']) ?></td>
-                            <td class="py-3 px-4"><?= esc($log['details']) ?></td>
-                            <td class="py-3 px-4 text-sm text-gray-500"><?= esc($log['timestamp']) ?></td>
-                        </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-3 px-4"><?= (int)$log['id'] ?></td>
+                                <td class="py-3 px-4"><?= esc($log['username']) ?></td>
+                                <td class="py-3 px-4"><?= esc($log['event_type']) ?></td>
+                                <td class="py-3 px-4"><?= esc($log['details']) ?></td>
+                                <td class="py-3 px-4 text-sm text-gray-500"><?= esc($log['timestamp']) ?></td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -741,12 +749,12 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
             <div>
                 <label class="block text-sm text-gray-600">Desde</label>
                 <input type="datetime-local" name="from" class="border rounded px-2 py-1"
-                       value="<?= esc(str_replace(' ', 'T', substr($stats_range_from,0,16))) ?>">
+                    value="<?= esc(str_replace(' ', 'T', substr($stats_range_from, 0, 16))) ?>">
             </div>
             <div>
                 <label class="block text-sm text-gray-600">Hasta</label>
                 <input type="datetime-local" name="to" class="border rounded px-2 py-1"
-                       value="<?= esc(str_replace(' ', 'T', substr($stats_range_to,0,16))) ?>">
+                    value="<?= esc(str_replace(' ', 'T', substr($stats_range_to, 0, 16))) ?>">
             </div>
             <button class="btn-primary" type="submit">Actualizar</button>
         </form>
@@ -755,10 +763,18 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
             <div>
                 <h3 class="font-semibold mb-2">Por Día</h3>
                 <table class="min-w-full bg-white rounded shadow-sm">
-                    <thead class="bg-gray-100"><tr><th class="px-3 py-2">Día</th><th class="px-3 py-2">Tickets</th></tr></thead>
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-3 py-2">Día</th>
+                            <th class="px-3 py-2">Tickets</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         <?php foreach ($agg_day as $r): ?>
-                            <tr class="border-b"><td class="px-3 py-2"><?= esc($r['bucket']) ?></td><td class="px-3 py-2"><?= (int)$r['total'] ?></td></tr>
+                            <tr class="border-b">
+                                <td class="px-3 py-2"><?= esc($r['bucket']) ?></td>
+                                <td class="px-3 py-2"><?= (int)$r['total'] ?></td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -766,10 +782,18 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
             <div>
                 <h3 class="font-semibold mb-2">Por Semana (YEARWEEK)</h3>
                 <table class="min-w-full bg-white rounded shadow-sm">
-                    <thead class="bg-gray-100"><tr><th class="px-3 py-2">AñoSemana</th><th class="px-3 py-2">Tickets</th></tr></thead>
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-3 py-2">AñoSemana</th>
+                            <th class="px-3 py-2">Tickets</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         <?php foreach ($agg_week as $r): ?>
-                            <tr class="border-b"><td class="px-3 py-2"><?= esc($r['bucket']) ?></td><td class="px-3 py-2"><?= (int)$r['total'] ?></td></tr>
+                            <tr class="border-b">
+                                <td class="px-3 py-2"><?= esc($r['bucket']) ?></td>
+                                <td class="px-3 py-2"><?= (int)$r['total'] ?></td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -777,10 +801,18 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
             <div>
                 <h3 class="font-semibold mb-2">Por Mes</h3>
                 <table class="min-w-full bg-white rounded shadow-sm">
-                    <thead class="bg-gray-100"><tr><th class="px-3 py-2">Mes</th><th class="px-3 py-2">Tickets</th></tr></thead>
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-3 py-2">Mes</th>
+                            <th class="px-3 py-2">Tickets</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         <?php foreach ($agg_month as $r): ?>
-                            <tr class="border-b"><td class="px-3 py-2"><?= esc($r['bucket']) ?></td><td class="px-3 py-2"><?= (int)$r['total'] ?></td></tr>
+                            <tr class="border-b">
+                                <td class="px-3 py-2"><?= esc($r['bucket']) ?></td>
+                                <td class="px-3 py-2"><?= (int)$r['total'] ?></td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -788,10 +820,18 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
             <div>
                 <h3 class="font-semibold mb-2">Por Año</h3>
                 <table class="min-w-full bg-white rounded shadow-sm">
-                    <thead class="bg-gray-100"><tr><th class="px-3 py-2">Año</th><th class="px-3 py-2">Tickets</th></tr></thead>
+                    <thead class="bg-gray-100">
+                        <tr>
+                            <th class="px-3 py-2">Año</th>
+                            <th class="px-3 py-2">Tickets</th>
+                        </tr>
+                    </thead>
                     <tbody>
                         <?php foreach ($agg_year as $r): ?>
-                            <tr class="border-b"><td class="px-3 py-2"><?= esc($r['bucket']) ?></td><td class="px-3 py-2"><?= (int)$r['total'] ?></td></tr>
+                            <tr class="border-b">
+                                <td class="px-3 py-2"><?= esc($r['bucket']) ?></td>
+                                <td class="px-3 py-2"><?= (int)$r['total'] ?></td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -801,10 +841,18 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
         <div class="mt-6">
             <h3 class="font-semibold mb-2">Por Técnico (creados en rango)</h3>
             <table class="min-w-full bg-white rounded shadow-sm">
-                <thead class="bg-gray-100"><tr><th class="px-3 py-2">Técnico</th><th class="px-3 py-2">Tickets</th></tr></thead>
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="px-3 py-2">Técnico</th>
+                        <th class="px-3 py-2">Tickets</th>
+                    </tr>
+                </thead>
                 <tbody>
                     <?php foreach ($by_assignee as $r): ?>
-                        <tr class="border-b"><td class="px-3 py-2"><?= esc($r['assignee']) ?></td><td class="px-3 py-2"><?= (int)$r['total'] ?></td></tr>
+                        <tr class="border-b">
+                            <td class="px-3 py-2"><?= esc($r['assignee']) ?></td>
+                            <td class="px-3 py-2"><?= (int)$r['total'] ?></td>
+                        </tr>
                     <?php endforeach; ?>
                 </tbody>
             </table>
@@ -824,8 +872,16 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
                 WHERE t.created_at BETWEEN ? AND ?";
         $params = [$rep_from, $rep_to];
         $types  = "ss";
-        if ($rep_status !== '')   { $sql .= " AND t.status = ?";   $params[] = $rep_status;   $types .= "s"; }
-        if ($rep_priority !== '') { $sql .= " AND t.priority = ?"; $params[] = $rep_priority; $types .= "s"; }
+        if ($rep_status !== '') {
+            $sql .= " AND t.status = ?";
+            $params[] = $rep_status;
+            $types .= "s";
+        }
+        if ($rep_priority !== '') {
+            $sql .= " AND t.priority = ?";
+            $params[] = $rep_priority;
+            $types .= "s";
+        }
         $sql .= " ORDER BY t.created_at DESC";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param($types, ...$params);
@@ -840,35 +896,35 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
             <div>
                 <label class="block text-sm text-gray-600">Desde</label>
                 <input type="datetime-local" name="from" class="border rounded px-2 py-1"
-                       value="<?= esc(str_replace(' ', 'T', substr($rep_from,0,16))) ?>">
+                    value="<?= esc(str_replace(' ', 'T', substr($rep_from, 0, 16))) ?>">
             </div>
             <div>
                 <label class="block text-sm text-gray-600">Hasta</label>
                 <input type="datetime-local" name="to" class="border rounded px-2 py-1"
-                       value="<?= esc(str_replace(' ', 'T', substr($rep_to,0,16))) ?>">
+                    value="<?= esc(str_replace(' ', 'T', substr($rep_to, 0, 16))) ?>">
             </div>
             <div>
                 <label class="block text-sm text-gray-600">Estado</label>
                 <select name="status" class="border rounded px-2 py-1">
                     <option value="">(Todos)</option>
-                    <option value="abierto"      <?= $rep_status==='abierto'?'selected':'' ?>>Abierto</option>
-                    <option value="en progreso"  <?= $rep_status==='en progreso'?'selected':'' ?>>En Progreso</option>
-                    <option value="cerrado"      <?= $rep_status==='cerrado'?'selected':'' ?>>Cerrado</option>
+                    <option value="abierto" <?= $rep_status === 'abierto' ? 'selected' : '' ?>>Abierto</option>
+                    <option value="en progreso" <?= $rep_status === 'en progreso' ? 'selected' : '' ?>>En Progreso</option>
+                    <option value="cerrado" <?= $rep_status === 'cerrado' ? 'selected' : '' ?>>Cerrado</option>
                 </select>
             </div>
             <div>
                 <label class="block text-sm text-gray-600">Prioridad</label>
                 <select name="priority" class="border rounded px-2 py-1">
                     <option value="">(Todas)</option>
-                    <option value="baja"  <?= $rep_priority==='baja'?'selected':'' ?>>Baja</option>
-                    <option value="media" <?= $rep_priority==='media'?'selected':'' ?>>Media</option>
-                    <option value="alta"  <?= $rep_priority==='alta'?'selected':'' ?>>Alta</option>
+                    <option value="baja" <?= $rep_priority === 'baja' ? 'selected' : '' ?>>Baja</option>
+                    <option value="media" <?= $rep_priority === 'media' ? 'selected' : '' ?>>Media</option>
+                    <option value="alta" <?= $rep_priority === 'alta' ? 'selected' : '' ?>>Alta</option>
                 </select>
             </div>
             <button class="btn-primary" type="submit">Filtrar</button>
             <a class="btn-secondary" target="_blank"
-               href="<?= 'export_tickets.php?from=' . urlencode($rep_from) . '&to=' . urlencode($rep_to) . '&status=' . urlencode($rep_status) . '&priority=' . urlencode($rep_priority) ?>">
-               Exportar CSV
+                href="<?= 'export_tickets.php?from=' . urlencode($rep_from) . '&to=' . urlencode($rep_to) . '&status=' . urlencode($rep_status) . '&priority=' . urlencode($rep_priority) ?>">
+                Exportar CSV
             </a>
         </form>
 
@@ -892,17 +948,17 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
                     </thead>
                     <tbody>
                         <?php foreach ($rep_rows as $r): ?>
-                        <tr class="border-b hover:bg-gray-50">
-                            <td class="py-2 px-4"><?= $r['id'] ?></td>
-                            <td class="py-2 px-4"><?= htmlspecialchars($r['subject']) ?></td>
-                            <td class="py-2 px-4 capitalize"><?= htmlspecialchars($r['status']) ?></td>
-                            <td class="py-2 px-4 capitalize"><?= htmlspecialchars($r['priority']) ?></td>
-                            <td class="py-2 px-4"><?= htmlspecialchars($r['author']) ?></td>
-                            <td class="py-2 px-4"><?= $r['assigned_to'] ? htmlspecialchars($r['assignee']) : 'Sin asignar' ?></td>
-                            <td class="py-2 px-4 text-sm text-gray-500"><?= htmlspecialchars($r['created_at']) ?></td>
-                            <td class="py-2 px-4 text-sm text-gray-500"><?= htmlspecialchars($r['updated_at']) ?></td>
-                            <td class="py-2 px-4 text-sm text-gray-500"><?= htmlspecialchars($r['closed_at']) ?></td>
-                        </tr>
+                            <tr class="border-b hover:bg-gray-50">
+                                <td class="py-2 px-4"><?= (int)$r['id'] ?></td>
+                                <td class="py-2 px-4"><?= esc($r['subject']) ?></td>
+                                <td class="py-2 px-4 capitalize"><?= esc($r['status']) ?></td>
+                                <td class="py-2 px-4 capitalize"><?= esc($r['priority']) ?></td>
+                                <td class="py-2 px-4"><?= esc($r['author']) ?></td>
+                                <td class="py-2 px-4"><?= $r['assigned_to'] ? esc($r['assignee']) : 'Sin asignar' ?></td>
+                                <td class="py-2 px-4 text-sm text-gray-500"><?= esc($r['created_at'] ?? '') ?></td>
+                                <td class="py-2 px-4 text-sm text-gray-500"><?= esc($r['updated_at'] ?? '') ?></td>
+                                <td class="py-2 px-4 text-sm text-gray-500"><?= esc($r['closed_at'] ?? '') ?></td>
+                            </tr>
                         <?php endforeach; ?>
                     </tbody>
                 </table>
@@ -913,39 +969,39 @@ $by_assignee = ticketsByAssignee($stats_range_from, $stats_range_to);
 </div>
 
 <script>
-function showTicketModal(ticket) {
-    document.getElementById('modal_ticket_id').value = ticket.id;
-    document.getElementById('modal_subject').value = ticket.subject;
-    document.getElementById('modal_description').value = ticket.description;
-    document.getElementById('modal_status').value = ticket.status;
-    document.getElementById('modal_priority').value = ticket.priority;
-    document.getElementById('modal_assigned_to').value = ticket.assigned_to ?? '';
+    function showTicketModal(ticket) {
+        document.getElementById('modal_ticket_id').value = ticket.id;
+        document.getElementById('modal_subject').value = ticket.subject;
+        document.getElementById('modal_description').value = ticket.description;
+        document.getElementById('modal_status').value = ticket.status;
+        document.getElementById('modal_priority').value = ticket.priority;
+        document.getElementById('modal_assigned_to').value = ticket.assigned_to ?? '';
 
-    fetch(`?tab=tickets&get_documents=${ticket.id}`)
-        .then(r => r.json())
-        .then(documents => {
-            const container = document.getElementById('modal_documents_container');
-            const list = document.getElementById('modal_document_list');
-            list.innerHTML = '';
-            if (Array.isArray(documents) && documents.length > 0) {
-                documents.forEach(doc => {
-                    const isPdf = doc.file_name.toLowerCase().endsWith('.pdf');
-                    const li = document.createElement('li');
-                    li.innerHTML = `
+        fetch(`?tab=tickets&get_documents=${ticket.id}`)
+            .then(r => r.json())
+            .then(documents => {
+                const container = document.getElementById('modal_documents_container');
+                const list = document.getElementById('modal_document_list');
+                list.innerHTML = '';
+                if (Array.isArray(documents) && documents.length > 0) {
+                    documents.forEach(doc => {
+                        const isPdf = doc.file_name.toLowerCase().endsWith('.pdf');
+                        const li = document.createElement('li');
+                        li.innerHTML = `
                         <div class="flex items-center justify-between space-x-2">
                             <a href="../${doc.file_path}" target="_blank" class="text-indigo-600 hover:underline truncate">${doc.file_name}</a>
                             ${isPdf ? '<span class="text-red-500 font-semibold">PDF</span>' :
                                       '<a href="../'+doc.file_path+'" target="_blank" class="text-indigo-600 hover:underline">Ver Imagen</a>'}
                             <a href="?tab=documents&delete_document_id=${doc.id}" class="bg-red-500 text-white p-1 rounded-full text-xs hover:bg-red-600" onclick="return confirm('¿Eliminar este documento?');">🗑️</a>
                         </div>`;
-                    list.appendChild(li);
-                });
-                container.classList.remove('hidden');
-            } else {
-                container.classList.add('hidden');
-            }
-        });
+                        list.appendChild(li);
+                    });
+                    container.classList.remove('hidden');
+                } else {
+                    container.classList.add('hidden');
+                }
+            });
 
-    document.getElementById('edit-ticket-modal').classList.remove('hidden');
-}
+        document.getElementById('edit-ticket-modal').classList.remove('hidden');
+    }
 </script>
